@@ -34,17 +34,6 @@
 
 	<build>
 		<plugins>
-			<!-- Maven Compiler Plugin -->
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.12.1</version>
-				<configuration>
-					<source>${java.version}</source>
-					<target>${java.version}</target>
-					<release>${java.version}</release>
-				</configuration>
-			</plugin>
 			<!-- JAXB Plugin per generazione classi da XSD (Jakarta) -->
 			<plugin>
 				<groupId>org.jvnet.jaxb</groupId>

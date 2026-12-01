@@ -39,6 +39,11 @@
         <spring.version>7.0.2</spring.version>
         <slf4j.version>1.7.21</slf4j.version>
         <jakarta.xml.bind.version>4.0.2</jakarta.xml.bind.version>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <!-- Versioni plugin compatibili con Java 21: sovrascrivono quelle del parent it.cnr.si:archetype -->
+        <jacoco.version>0.8.12</jacoco.version>
+        <surefire.version>3.5.2</surefire.version>
+        <compiler.plugin.version>3.13.0</compiler.plugin.version>
     </properties>
     <build>
         <pluginManagement>
@@ -46,13 +51,31 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${compiler.plugin.version}</version>
                     <configuration>
-                        <source>${java.version}</source>
-                        <target>${java.version}</target>
+                        <release>${java.version}</release>
                     </configuration>
                 </plugin>
             </plugins>
         </pluginManagement>
+        <!--
+            Dichiarati in <plugins> (e non solo in <pluginManagement>) perché il parent
+            it.cnr.si:archetype li dichiara con versione esplicita: solo così la versione
+            del figlio prevale su quella ereditata (JaCoCo 0.7.7 e Surefire 2.17 non
+            funzionano con Java 21).
+        -->
+        <plugins>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire.version}</version>
+            </plugin>
+        </plugins>
     </build>
     <licenses>
         <license>
